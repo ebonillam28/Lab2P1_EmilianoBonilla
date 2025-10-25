@@ -84,51 +84,40 @@ public class Lab2P1_EmilianoBonilla {
             }
 
         } else if (respuesta == 2) {
-            System.out.println("Realizaremos la sumatoria");
-            int base = 0;
-            int exp = 0;
-            double total = 0;
-
-            do {
-                System.out.println("");
-                System.out.println("Ingrese una base:");
-                base = entrada.nextInt();
-
-                if (base < 0) {
-                    System.out.println("Valor invalido");
-                }
-
-            } while (base <= 0);
-
-            do {
-                System.out.println("Ingrese el exponente: ");
-                exp = entrada.nextInt();
-                if (exp < 0) {
-                    System.out.println("Valor invalido");
-
-                }
-                
-
-            } while (exp <= 0);
-
-            int contador = 0;
-            int res = 0;
-
-            while (contador <= exp) {
-                res += base;
-                contador++;
-
-            }
-            System.out.println("El resultado es: " + res);
-
-        }else if (respuesta == 3) {
+            double limite =0;
+            double contador =1;
+            double acu =0;
+            double base=0;
+            double valor=0;
+            
             System.out.println("");
-            System.out.println("Bienvenido. Estas son las reglas: CODIGO / CATEGORIA / PELICULAS INCLUIDAS / PRECIO X PERSONA\n" +
-"1 Infantil / Cenicienta, Enredados, Bella y la Bestia / L. 500.00\n" +
-"2 Comedia / Son como ninos 1 y 2 / L. 360.00\n" +
-"3 Terror / El Conjuro, La Monja, Guerra Z / L. 600.00\n" +
-"4 Anime / AOT, KNY / L. 560.00");
-          
+            System.out.println("Ingrese un valor entero positvo: ");
+            limite = entrada.nextDouble();
+            
+            if (limite >0) {
+                while (contador <=limite) {
+                    base = contador /(contador+1);
+                    valor = Math.pow(base,contador);
+                    acu = acu + valor;
+                    
+                    contador= contador +1;
+                    
+                    
+                }
+             
+                System.out.println("El resultado de la sumatoria es: "+acu);
+            }else System.out.println("Debe ingresar un numero entero positivo");
+            
+            
+
+        } else if (respuesta == 3) {
+            System.out.println("");
+            System.out.println("Bienvenido. Estas son las reglas: CODIGO / CATEGORIA / PELICULAS INCLUIDAS / PRECIO X PERSONA\n"
+                    + "1 Infantil / Cenicienta, Enredados, Bella y la Bestia / L. 500.00\n"
+                    + "2 Comedia / Son como ninos 1 y 2 / L. 360.00\n"
+                    + "3 Terror / El Conjuro, La Monja, Guerra Z / L. 600.00\n"
+                    + "4 Anime / AOT, KNY / L. 560.00");
+
             int personas = 0;
             int codigo = 0;
             int recaPal = 0;
@@ -137,100 +126,85 @@ public class Lab2P1_EmilianoBonilla {
             double descuento = 0;
             double subtotal = 0;
             double total = 0;
-            
-            
-            
-              
+            double totalfinal = 0;
+
             System.out.println("");
             System.out.println("Porfavor ingrese el numero de personas: ");
             personas = entrada.nextInt();
-            
+
             System.out.println("");
             System.out.println("Ingrese codigo: ");
             codigo = entrada.nextInt();
-            
+
             System.out.println("");
             System.out.println("Cantidad de personas agrandado palomitas: ");
             numP = entrada.nextInt();
-            
+
             System.out.println("");
             System.out.println("Desea ver la funcion en 3D? [1/0]");
             int funcion = entrada.nextInt();
-            
-            if (funcion ==1) {
+
+            if (funcion == 1) {
                 reca3D = 120;
-                
-            }else if (funcion ==2) {
+
+            } else if (funcion == 2) {
                 reca3D = 0;
-                
+
             }
-            
-            
-            
-            if (codigo ==1) {
+
+            if (codigo == 1) {
                 subtotal = personas * 500;
                 recaPal = numP * 100;
                 total = subtotal + recaPal + reca3D;
-                descuento= total * 0.25;
-                    System.out.println(" El subtotal es: "+subtotal);
-                    System.out.println("Recargo por palomitas: "+recaPal);
-                    System.out.println("Recargo por sala 3D: "+reca3D);
-                    System.out.println("Descuento aplicado: 0");
-                    System.out.println("Total final a pagar: "+descuento);
-                    
-                    
-                
-                
-            }else if (codigo ==2) {
+                descuento = total * 0.25;
+                totalfinal = subtotal - descuento;
+                System.out.println(" El subtotal es: " + subtotal);
+                System.out.println("Recargo por palomitas: " + recaPal);
+                System.out.println("Recargo por sala 3D: " + reca3D);
+                System.out.println("Descuento aplicado: "+descuento);
+                System.out.println("Total final a pagar: " + totalfinal);
+
+            } else if (codigo == 2) {
                 subtotal = personas * 360;
                 recaPal = numP * 100;
                 total = subtotal + recaPal + reca3D;
-                descuento= total * 0.15;
-                    System.out.println(" El subtotal es: "+subtotal);
-                    System.out.println("Recargo por palomitas: "+recaPal);
-                    System.out.println("Recargo por sala 3D: "+reca3D);
-                    System.out.println("Descuento aplicado: 0");
-                    System.out.println("Total final a pagar: "+descuento);
-                
-            }else if (codigo ==3) {
+                descuento = total * 0.15;
+                totalfinal = subtotal - descuento;
+                System.out.println(" El subtotal es: " + subtotal);
+                System.out.println("Recargo por palomitas: " + recaPal);
+                System.out.println("Recargo por sala 3D: " + reca3D);
+                System.out.println("Descuento aplicado: "+descuento);
+                System.out.println("Total final a pagar: " + totalfinal);
+
+            } else if (codigo == 3) {
                 subtotal = personas * 600;
                 recaPal = numP * 100;
                 total = subtotal + recaPal + reca3D;
-                descuento= total * 0.25;
-                    System.out.println(" El subtotal es: "+subtotal);
-                    System.out.println("Recargo por palomitas: "+recaPal);
-                    System.out.println("Recargo por sala 3D: "+reca3D);
-                    System.out.println("Descuento aplicado: 0");
-                    System.out.println("Total final a pagar: "+descuento);
-                
-            }else if (codigo ==4) {
+                descuento = total * 0.25;
+                totalfinal = subtotal - descuento;
+                System.out.println(" El subtotal es: " + subtotal);
+                System.out.println("Recargo por palomitas: " + recaPal);
+                System.out.println("Recargo por sala 3D: " + reca3D);
+                System.out.println("Descuento aplicado: "+descuento);
+                System.out.println("Total final a pagar: " + totalfinal);
+
+            } else if (codigo == 4) {
                 subtotal = personas * 560;
                 recaPal = numP * 100;
                 total = subtotal + recaPal + reca3D;
-                descuento= total * 0.15;
-                    System.out.println(" El subtotal es: "+subtotal);
-                    System.out.println("Recargo por palomitas: "+recaPal);
-                    System.out.println("Recargo por sala 3D: "+reca3D);
-                    System.out.println("Descuento aplicado: 0");
-                    System.out.println("Total final a pagar: "+descuento);
-                
-                
-                
+                descuento = total * 0.15;
+                totalfinal = subtotal - descuento;
+                System.out.println(" El subtotal es: " + subtotal);
+                System.out.println("Recargo por palomitas: " + recaPal);
+                System.out.println("Recargo por sala 3D: " + reca3D);
+                System.out.println("Descuento aplicado: "+descuento);
+                System.out.println("Total final a pagar: " + totalfinal);
+
             }
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-        }else if (respuesta ==4) {
+
+        } else if (respuesta == 4) {
             System.out.println("Gracias por participar.");
-            
+
         }
 
     }
